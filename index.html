@@ -37,7 +37,15 @@ dialog{margin:auto;border:0;background:none;max-width:94vw}dialog img{max-width:
 address{font-style:normal;margin-bottom:18px}
 footer{padding:30px 20px 40px;text-align:center;border-top:1px solid #3a2e1c;font-size:14px}footer a{color:#ff8a1f;font-weight:700;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body><main>
+#intro{position:fixed;inset:0;z-index:99;background:#000;display:flex;align-items:center;justify-content:center;animation:introFim .7s ease 2.5s forwards}
+#intro img{width:min(92vw,520px);height:auto;opacity:0;animation:logoEntra 1.2s cubic-bezier(.2,.8,.2,1) .15s forwards,logoSai .6s ease-in 2.1s forwards}
+main{animation:pagina .9s ease 2.6s both}
+@keyframes logoEntra{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@keyframes logoSai{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.18)}}
+@keyframes introFim{to{opacity:0;visibility:hidden}}
+@keyframes pagina{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}main{animation:none}}
+</style></head><body><div id="intro" aria-hidden="true"><img src="og.jpg" alt="" width="1200" height="630"></div><main>
 <header>
 <p class="caps">Espaço de Beleza</p><h1 class="script">Joana D'arque</h1>
 <div class="arch"><img src="img/hero.jpg" alt="Joana D'arque segurando secador e pranchas"></div>
